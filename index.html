@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartopia MIDI Center</title>
+    <link rel="icon" type="image/x-icon" href="music-player.ico">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'heart-bg': '#FFF9E6',      
+                        'heart-primary': '#FFB347',  
+                        'heart-dark': '#FF9E80',    
+                        'heart-brown': '#5D4037',  
+                        'heart-light-brown': '#8D6E63',
+                        'heart-card': '#FFFFFF',
+                        'heart-red': '#FF8A80'
+                    },
+                    fontFamily: {
+                        'cute': ['Mali', 'cursive'], 
+                        'main': ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Nunito', 'Mali', sans-serif; }
+        .btn-bounce:active { transform: scale(0.95); }
+        .scroll-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-heart-bg text-heart-brown min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-heart-bg/90 backdrop-blur-sm border-b-4 border-white/50 px-4 py-3 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 hover:opacity-80 transition">
+                <div class="w-10 h-10 bg-heart-primary rounded-full flex items-center justify-center text-white shadow-inner">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+                <span class="text-2xl font-bold font-cute tracking-wide text-heart-brown">Heartopia MIDI</span>
+            </a>
+
+            <div class="flex gap-3 items-center">
+                <a href="#" class="btn-bounce bg-heart-brown hover:bg-heart-light-brown text-white px-5 py-2 rounded-full font-bold shadow-md flex items-center gap-2 transition">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">Windows (.exe)</span>
+                </a>
+                <button onclick="alert('รออัพเดทระบบ')" class="btn-bounce bg-heart-primary hover:bg-heart-dark text-white px-5 py-2 rounded-full font-bold shadow-md flex items-center gap-2 transition">
+                    <i class="fa-solid fa-cloud-upload-alt"></i> 
+                    <span class="hidden sm:inline">ลงผลงาน</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container mx-auto mt-8 px-4 text-center">
+        <div class="bg-gradient-to-r from-orange-100 to-yellow-50 rounded-3xl p-8 shadow-lg border-4 border-white relative overflow-hidden">
+            <i class="fa-solid fa-music absolute top-4 left-4 text-6xl text-orange-200/50 -rotate-12"></i>
+            <i class="fa-solid fa-heart absolute bottom-4 right-4 text-6xl text-red-200/50 rotate-12"></i>
+            
+            <h1 class="text-3xl md:text-4xl font-bold font-cute mb-2 text-heart-brown">แบ่งปันเสียงดนตรีแห่ง Heartopia</h1>
+            <p class="text-heart-light-brown mb-6">ดาวน์โหลดไฟล์ MIDI สำหรับเล่นเปียโน หรือแชร์เพลงของคุณให้เพื่อนๆ</p>
+            
+            <div class="flex justify-center gap-4 text-sm font-bold">
+                <span class="bg-white px-4 py-1 rounded-full shadow-sm text-heart-primary"> เปียโน</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <div class="flex gap-4 mb-6 overflow-x-auto scroll-hide pb-2">
+            <button class="bg-heart-primary text-white px-6 py-2 rounded-full font-bold shadow-md whitespace-nowrap">✨ มาใหม่ล่าสุด</button>
+            <button class="bg-white text-heart-light-brown hover:bg-orange-50 px-6 py-2 rounded-full font-bold shadow-sm whitespace-nowrap transition">🔥 ยอดนิยม</button>
+            <button class="bg-white text-heart-light-brown hover:bg-orange-50 px-6 py-2 rounded-full font-bold shadow-sm whitespace-nowrap transition">❤️ ที่ถูกใจ</button>
+        </div>
+
+        <div class="text-center py-20">
+            <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-heart-primary text-3xl">
+                <i class="fa-solid fa-gears"></i>
+            </div>
+            <h2 class="text-2xl font-bold font-cute text-heart-brown">รออัพเดทระบบ</h2>
+            <p class="text-heart-light-brown mt-2">กำลังพัฒนาระบบเพื่อประสบการณ์ที่ดีที่สุดสำหรับคุณ</p>
+        </div>
+    </main>
+
+    <footer class="container mx-auto px-4 py-8 text-center border-t-2 border-orange-100/50 mt-10">
+        <p class="text-heart-light-brown font-cute">
+            Created with ❤️ by 
+            <a href="https://github.com/K1Dev-Core" target="_blank" class="text-heart-primary hover:text-heart-dark font-bold underline transition">
+                K1Dev
+            </a>
+        </p>
+    </footer>
+
+    <div id="uploadModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-md shadow-2xl scale-95 transition-transform transform" id="modalContent">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold font-cute text-heart-brown">อัปโหลดเพลง MIDI</h2>
+                <button onclick="closeUploadModal()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            
+            <div class="border-2 border-dashed border-orange-200 rounded-2xl p-8 text-center bg-orange-50 mb-4 cursor-pointer hover:bg-orange-100 transition">
+                <i class="fa-solid fa-cloud-arrow-up text-4xl text-heart-primary mb-2"></i>
+                <p class="text-sm font-bold text-heart-light-brown">ลากไฟล์ MIDI มาวางที่นี่</p>
+                <p class="text-xs text-gray-400 mt-1">หรือคลิกเพื่อเลือกไฟล์</p>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-heart-brown mb-1">ชื่อเพลง</label>
+                    <input type="text" class="w-full bg-gray-50 rounded-xl px-4 py-2 border border-gray-200 focus:border-heart-primary outline-none" placeholder="เช่น Canon in D">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-heart-brown mb-1">คำอธิบาย</label>
+                    <textarea class="w-full bg-gray-50 rounded-xl px-4 py-2 border border-gray-200 focus:border-heart-primary outline-none h-20" placeholder="เพลงนี้เกี่ยวกับ..."></textarea>
+                </div>
+            </div>
+
+            <button class="w-full bg-heart-primary hover:bg-heart-dark text-white font-bold py-3 rounded-xl mt-6 shadow-md btn-bounce">
+                ยืนยันการอัปโหลด
+            </button>
+        </div>
+    </div>
+
+    <script>
+      
+        function toggleHeart(btn) {
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('text-heart-red')) {
+              
+                btn.classList.remove('text-heart-red', 'border-heart-red', 'bg-red-50');
+                btn.classList.add('text-gray-400', 'border-gray-100');
+                icon.classList.remove('fa-solid');
+                icon.classList.add('fa-solid'); 
+            } else {
+              
+                btn.classList.remove('text-gray-400', 'border-gray-100');
+                btn.classList.add('text-heart-red', 'border-heart-red', 'bg-red-50');
+                
+              
+                btn.style.transform = "scale(1.2)";
+                setTimeout(() => btn.style.transform = "scale(1)", 200);
+            }
+        }
+
+        const modal = document.getElementById('uploadModal');
+        const modalContent = document.getElementById('modalContent');
+
+        function openUploadModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          
+            setTimeout(() => modalContent.classList.remove('scale-95'), 10);
+        }
+
+        function closeUploadModal() {
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 100);
+        }
+
+ 
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeUploadModal();
+        });
+    </script>
+</body>
+</html>
